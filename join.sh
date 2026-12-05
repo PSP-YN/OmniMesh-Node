@@ -19,6 +19,6 @@ trap 'rm -rf "$tmp"' EXIT
 curl -fsSL "$url" -o "$tmp/omnimesh.tar.gz"
 tar -xzf "$tmp/omnimesh.tar.gz" -C "$tmp"
 mkdir -p "$HOME/.local/bin"
-install -m 0755 "$tmp/omnimesh" "$HOME/.local/bin/omnimesh"
+install -m 0755 "$tmp/omnimesh-node" "$HOME/.local/bin/omnimesh-node"
 echo "OmniMesh installed. Starting LAN discovery; keep this terminal open."
 exec "$HOME/.local/bin/omnimesh-node" node
