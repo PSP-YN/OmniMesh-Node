@@ -22,7 +22,7 @@ The installer downloads the latest matching worker binary, discovers the Host, a
 ## Website and downloads
 
 - Website: https://psp-yn.github.io/OmniMesh-Node/
-- Releases: https://github.com/PSP-YN/OmniMesh-Node/releases/latest
+- Latest worker release: https://github.com/PSP-YN/OmniMesh-Node/releases/latest
 
 ## Network and security
 
@@ -31,5 +31,9 @@ The installer downloads the latest matching worker binary, discovers the Host, a
 - Pairing code is required and is not broadcast in discovery beacons.
 - Worker resource usage is bounded by a Balanced thread cap, not a hard CPU percentage or RAM quota.
 - Current workloads are CPU-based. GPU acceleration and distributed AI inference are not implemented.
+
+## License
+
+PolyForm Noncommercial 1.0.0. Personal, educational, academic and other noncommercial use is permitted. Commercial use, paid hosted compute services, and monetized compute pooling are not permitted under this license. Read [LICENSE](LICENSE) before use.
 
 Host software and orchestration source remain in the private OmniMesh repository.

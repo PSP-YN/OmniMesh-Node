@@ -1,0 +1,43 @@
+PolyForm Noncommercial License 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0/
+
+Copyright (c) 2026 OmniMesh Contributors
+
+1. Permitted Uses
+
+You may run, copy, modify, and distribute this software for Noncommercial
+Purposes and Personal Use only.
+
+2. Personal & Non-Commercial Purpose
+
+A "Noncommercial Purpose" is a use that does not have as its primary goal or
+purpose commercial advantage or monetary compensation. Personal use, hobbyist
+experimentation, private learning, education, and academic research are
+permitted noncommercial purposes.
+
+3. Prohibited Commercial Uses
+
+You may NOT:
+a. Sell, rent, lease, sublicense, or charge any fee for access to, copies of, or
+   distributions of this software or any derivative works.
+b. Use this software as part of a paid commercial cloud service, hosted
+   platform, Software-as-a-Service (SaaS), or commercial compute broker.
+c. Bundle this software or any part of it within a commercial or proprietary
+   product.
+d. Monetize distributed computation or hardware pooling facilitated by this
+   software for commercial financial gain.
+
+4. Notices
+
+You must include this license notice and copyright statement in all copies or
+substantial portions of the software.
+
+5. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
