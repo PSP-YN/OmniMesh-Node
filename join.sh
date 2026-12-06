@@ -108,6 +108,6 @@ if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
   echo "  [NOTE] Add $INSTALL_DIR to PATH to run 'omnimesh-node' directly in future shells."
 fi
 echo "  Searching for a Host on the local network..."
-echo "  Enter the pairing code displayed by your Host when prompted."
+echo "  Enter the 256-bit pairing secret displayed by your Host when prompted."
 echo "  Keep this terminal open while the node is contributing compute."
 exec "$INSTALL_DIR/omnimesh-node" node
