@@ -2,22 +2,25 @@
 
 **Public worker-only distribution.** This repository provides installers and release binaries for joining a trusted OmniMesh compute Host. It does not contain the Host desktop application or Host source code.
 
-## Two-step join
+## One-command join
 
-1. Start the Host on the computer you control.
-2. On the worker laptop, run one command.
+Start the Host on the computer you control, then run one command on the worker.
 
 ### Windows PowerShell
+
 ```powershell
 irm https://raw.githubusercontent.com/PSP-YN/OmniMesh-Node/main/join.ps1 | iex
 ```
 
 ### Linux / macOS
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/PSP-YN/OmniMesh-Node/main/join.sh | bash
 ```
 
-The installer downloads the latest matching worker binary, discovers the Host, and prompts for its pairing code. If UDP discovery is blocked, enter the Host's reachable IP and TCP port when prompted. Keep the terminal open while sharing compute; Ctrl+C stops the node.
+The installer fetches the latest matching release, validates the archive size and GitHub-published SHA-256 digest, installs the worker, and starts LAN discovery. Enter the pairing code shown by the Host. If UDP discovery is blocked, enter the Host's reachable IP and TCP port. Keep the terminal open while sharing compute; Ctrl+C stops the node.
+
+**Windows Smart App Control:** Windows 11 devices enforcing Smart App Control require a trusted Authenticode-signed worker executable. The current v0.1.2 Windows executable is unsigned, so the installer will detect this policy and stop before installation rather than launch a binary Windows will block. A trusted-signed Windows release will be published after code-signing credentials are configured in the private build pipeline. Do not disable Windows security to work around this.
 
 ## Website and downloads
 
