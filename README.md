@@ -23,7 +23,7 @@ The installer fetches the latest matching release, validates the archive size an
 
 ## Website and downloads
 
-- Website: https://psp-yn.github.io/OmniMesh-Node/
+- Website: https://omnimesh-node.vercel.app/
 - Latest worker release: https://github.com/PSP-YN/OmniMesh-Node/releases/latest
 
 ## Network and security
