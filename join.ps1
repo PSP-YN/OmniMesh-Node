@@ -102,7 +102,7 @@ try {
 
 Write-Host "  [OK] OmniMesh Node $($release.tag_name) installed." -ForegroundColor Green
 Write-Host "  Searching for a Host on the local network..." -ForegroundColor Cyan
-Write-Host "  Enter the pairing code displayed by your Host when prompted." -ForegroundColor Yellow
+Write-Host "  Enter the 256-bit pairing secret displayed by your Host when prompted." -ForegroundColor Yellow
 Write-Host "  Keep this window open while the node is contributing compute." -ForegroundColor DarkGray
 & (Join-Path $InstallDir "omnimesh-node.exe") node
 $exitCode = $LASTEXITCODE
