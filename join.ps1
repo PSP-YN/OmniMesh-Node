@@ -13,6 +13,30 @@ function Stop-WithMessage([string]$Message) {
     throw $Message
 }
 
+# Smart App Control blocks unsigned Windows binaries. Run the Linux worker in WSL
+# instead; this keeps Windows security enabled and avoids Store registration.
+$deviceGuard = Get-CimInstance -ClassName Win32_DeviceGuard -Namespace "root\Microsoft\Windows\DeviceGuard" -ErrorAction SilentlyContinue
+$sacEnforced = $deviceGuard -and $deviceGuard.UsermodeCodeIntegrityPolicyEnforcementStatus -eq 2
+if ($sacEnforced) {
+    Write-Host "[INFO] Smart App Control is enforced. Using the Linux worker through WSL." -ForegroundColor Yellow
+    $wsl = Get-Command "wsl.exe" -ErrorAction SilentlyContinue
+    if (-not $wsl) {
+        Stop-WithMessage "WSL is not installed. Open PowerShell as Administrator and run: wsl --install --web-download -d Ubuntu. Restart Windows, complete the one-time Ubuntu username setup, then rerun this same OmniMesh command. No Microsoft Store developer account is needed."
+    }
+    $distros = @(& $wsl.Source --list --quiet 2>$null | ForEach-Object { ($_ -replace "`0", "").Trim() } | Where-Object { $_ -and $_ -notmatch "^(docker-desktop|docker-desktop-data)$" })
+    if ($LASTEXITCODE -ne 0 -or $distros.Count -eq 0) {
+        Stop-WithMessage "WSL has no Linux distribution installed. Open PowerShell as Administrator and run: wsl --install --web-download -d Ubuntu. Restart Windows, complete the one-time Ubuntu username setup, then rerun this same OmniMesh command."
+    }
+    $linuxJoinUrl = "https://raw.githubusercontent.com/$Repo/main/join.sh"
+    $linuxCommand = "curl -fsSL '$linuxJoinUrl' | bash"
+    Write-Host "[INFO] Starting OmniMesh inside WSL distribution '$($distros[0])'..." -ForegroundColor Cyan
+    & $wsl.Source --distribution $distros[0] --exec bash -lc $linuxCommand
+    if ($LASTEXITCODE -ne 0) {
+        Stop-WithMessage "The WSL worker exited with code $LASTEXITCODE. Review the WSL error above and retry."
+    }
+    exit 0
+}
+
 Write-Host ""
 Write-Host "  OmniMesh - Windows Compute Node" -ForegroundColor Cyan
 Write-Host "  Fetching release metadata..." -ForegroundColor DarkGray
@@ -64,12 +88,6 @@ try {
     if ($signature.Status -notin @("Valid", "NotSigned")) {
         Stop-WithMessage "Worker executable has an invalid Authenticode signature ($($signature.Status)). Refusing to install."
     }
-    $deviceGuard = Get-CimInstance -ClassName Win32_DeviceGuard -Namespace "root\Microsoft\Windows\DeviceGuard" -ErrorAction SilentlyContinue
-    $sacEnforced = $deviceGuard -and $deviceGuard.UsermodeCodeIntegrityPolicyEnforcementStatus -eq 2
-    if ($sacEnforced -and $signature.Status -ne "Valid") {
-        Stop-WithMessage "This PC enforces Smart App Control, but this release is unsigned. Windows will block it. No files were installed. A trusted-signed Windows release is required."
-    }
-
     New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
     $stagedExe = Join-Path $temp "omnimesh-node.exe"
     Copy-Item -LiteralPath $exe.FullName -Destination $stagedExe -Force

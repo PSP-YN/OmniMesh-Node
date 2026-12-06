@@ -19,7 +19,7 @@ curl -fsSL https://raw.githubusercontent.com/PSP-YN/OmniMesh-Node/main/join.sh |
 
 The installer fetches the latest matching release, validates the archive size and GitHub-published SHA-256 digest, installs the worker, and starts LAN discovery. Enter the pairing code shown by the Host. If UDP discovery is blocked, enter the Host's reachable IP and TCP port. Keep the terminal open while sharing compute; Ctrl+C stops the node.
 
-**Windows Smart App Control:** Windows 11 devices enforcing Smart App Control require a trusted Authenticode-signed executable. The current v0.1.2 Windows executable is unsigned, so the installer detects this policy and stops before installation rather than launching a binary Windows will block. A trusted-signed Windows release will be published after code-signing credentials are configured in the private build pipeline. Do not disable Windows security to work around this.
+**Windows Smart App Control:** On Windows 11 devices enforcing Smart App Control, the PowerShell installer automatically runs the Linux worker inside WSL instead of launching the unsigned Windows executable. This avoids Store registration and does not weaken Windows security. WSL and one Linux distribution must be installed once. If WSL is missing, open PowerShell as Administrator and run `wsl --install --web-download -d Ubuntu`, restart, complete Ubuntu's initial username setup, then rerun the same one-command OmniMesh installer. The WSL worker downloads and verifies the Linux release itself.
 
 ## Website and downloads
 

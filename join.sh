@@ -10,9 +10,27 @@ case "$OS:$ARCH" in
   Darwin:arm64|Darwin:aarch64) ASSET="omnimesh-macos-aarch64.tar.gz" ;;
   *) echo "[ERROR] No OmniMesh Node release for $OS/$ARCH." >&2; exit 1 ;;
 esac
+missing=()
 for command in curl tar python3; do
-  command -v "$command" >/dev/null 2>&1 || { echo "[ERROR] Required command not found: $command" >&2; exit 1; }
+  command -v "$command" >/dev/null 2>&1 || missing+=("$command")
 done
+if (("${#missing[@]}")); then
+  echo "  Installing missing prerequisites: ${missing[*]}"
+  if [[ "$(id -u)" -eq 0 ]]; then SUDO=(); else SUDO=(sudo); fi
+  if command -v apt-get >/dev/null 2>&1; then
+    "${SUDO[@]}" apt-get update
+    "${SUDO[@]}" apt-get install -y curl tar python3
+  elif command -v dnf >/dev/null 2>&1; then
+    "${SUDO[@]}" dnf install -y curl tar python3
+  elif command -v pacman >/dev/null 2>&1; then
+    "${SUDO[@]}" pacman -Sy --noconfirm curl tar python
+  elif command -v zypper >/dev/null 2>&1; then
+    "${SUDO[@]}" zypper --non-interactive install curl tar python3
+  else
+    echo "[ERROR] Missing ${missing[*]}; install them with your distribution package manager." >&2
+    exit 1
+  fi
+fi
 if pgrep -x omnimesh-node >/dev/null 2>&1; then
   echo "[ERROR] OmniMesh Node is already running. Stop the existing node before starting another."
   exit 1
