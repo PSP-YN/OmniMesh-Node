@@ -50,6 +50,13 @@ python3 - "$tmp/release.json" "$ASSET" "$tmp/metadata" <<'PY'
 import json, re, sys
 with open(sys.argv[1], encoding="utf-8") as f:
     release = json.load(f)
+tag = release.get("tag_name", "")
+match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", tag)
+if not match or tuple(map(int, match.groups())) < (0, 2, 0):
+    raise SystemExit(
+        f"Latest release {tag or '(unknown)'} is legacy and cannot connect to secure Host protocol v2. "
+        "Secure worker releases require v0.2.0 or newer. Refusing to install an incompatible binary."
+    )
 asset = next((a for a in release.get("assets", []) if a.get("name") == sys.argv[2]), None)
 if not asset:
     raise SystemExit(f"Latest release {release.get('tag_name')} has no {sys.argv[2]} asset.")
