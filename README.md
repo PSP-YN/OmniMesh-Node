@@ -2,6 +2,8 @@
 
 **Public worker-only distribution.** This repository provides installers and release binaries for joining an OmniMesh compute Host. It does not contain the Host desktop application or Host source code.
 
+> **Secure release pending:** the latest published binary, v0.1.2, uses the legacy plaintext protocol and cannot connect to the current secure Host. Installers now reject releases older than v0.2.0. Do not manually download or run v0.1.2. A compatible multi-platform worker release will be published after the platform build and release checks pass.
+
 ## Two-step join
 
 1. Start the Host on the computer you control.
