@@ -17,7 +17,9 @@ irm https://raw.githubusercontent.com/PSP-YN/OmniMesh-Node/main/join.ps1 | iex
 curl -fsSL https://raw.githubusercontent.com/PSP-YN/OmniMesh-Node/main/join.sh | bash
 ```
 
-The installer downloads the latest matching worker binary, discovers the Host, and prompts for its pairing code. If UDP discovery is blocked, enter the Host's reachable IP and TCP port when prompted. Keep the terminal open while sharing compute; Ctrl+C stops the node.
+The installer fetches the latest matching release, validates the archive size and GitHub-published SHA-256 digest, installs the worker, and starts LAN discovery. Enter the pairing code shown by the Host. If UDP discovery is blocked, enter the Host's reachable IP and TCP port. Keep the terminal open while sharing compute; Ctrl+C stops the node.
+
+**Windows Smart App Control:** Windows 11 devices enforcing Smart App Control require a trusted Authenticode-signed executable. The current v0.1.2 Windows executable is unsigned, so the installer detects this policy and stops before installation rather than launching a binary Windows will block. A trusted-signed Windows release will be published after code-signing credentials are configured in the private build pipeline. Do not disable Windows security to work around this.
 
 ## Website and downloads
 
